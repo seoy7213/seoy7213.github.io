@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>서연주 · Homepage</title>
+  <meta name="description" content="성균관대학교 소프트웨어학과 서연주의 개인 홈페이지입니다." />
+
+  <!-- 카카오톡/디스코드 등에 링크 공유 시 보이는 미리보기 (Open Graph) -->
+  <meta property="og:title" content="서연주 · Homepage" />
+  <meta property="og:description" content="성균관대학교 소프트웨어학과 서연주의 개인 홈페이지입니다." />
+  <meta property="og:type" content="website" />
+
+  <!-- favicon (주소창/탭 아이콘). 이모지를 바꿔서 나만의 아이콘으로 만들 수 있어요 -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👋</text></svg>" />
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f6f7f9;
+      --text: #1a1a2e;
+      --muted: #5a6072;
+      --accent: #4f46e5;
+      --border: #e4e6eb;
+      --radius: 14px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1117;
+        --surface: #1a1d27;
+        --text: #e9eaf0;
+        --muted: #a0a6b8;
+        --accent: #8b85ff;
+        --border: #2a2e3b;
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Pretendard",
+                   "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── 상단 내비게이션 ── */
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in srgb, var(--bg) 85%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav {
+      max-width: 820px; margin: 0 auto; padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 8px;
+    }
+    nav .brand { font-weight: 700; font-size: 1.05rem; }
+    nav ul { list-style: none; display: flex; gap: 20px; flex-wrap: wrap; }
+    nav ul a { color: var(--muted); font-size: 0.95rem; font-weight: 500; }
+    nav ul a:hover { color: var(--text); text-decoration: none; }
+
+    main { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+
+    /* ── Hero ── */
+    .hero { padding: 72px 0 48px; }
+    .hero h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.15; letter-spacing: -0.02em; }
+    .hero .tagline { color: var(--muted); font-size: 1.15rem; margin-top: 12px; }
+
+    section { padding: 40px 0; border-top: 1px solid var(--border); }
+    section h2 {
+      font-size: 1.5rem; margin-bottom: 20px; letter-spacing: -0.01em;
+      display: flex; align-items: center; gap: 10px;
+    }
+    section h2::before { content: ""; width: 4px; height: 22px; background: var(--accent); border-radius: 2px; }
+
+    /* ── Education ── */
+    .item { margin-bottom: 20px; }
+    .item .row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .item .title { font-weight: 600; }
+    .item .date { color: var(--muted); font-size: 0.9rem; white-space: nowrap; }
+    .item .sub { color: var(--muted); }
+
+    /* ── Projects ── */
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; transition: transform .15s ease, border-color .15s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .card h3 { font-size: 1.1rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+    .tags { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-size: 0.78rem; padding: 3px 10px; border-radius: 999px;
+      background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent);
+    }
+
+    /* ── Contact ── */
+    .contact-links { display: flex; flex-wrap: wrap; gap: 12px; }
+    .contact-links a {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px; border: 1px solid var(--border); border-radius: var(--radius);
+      background: var(--surface); color: var(--text); font-weight: 500;
+    }
+    .contact-links a:hover { border-color: var(--accent); text-decoration: none; }
+
+    footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 40px 24px 60px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <span class="brand">서연주</span>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ══════════ Hero ══════════ -->
+    <div class="hero">
+      <h1>안녕하세요,<br />서연주입니다 👋</h1>
+    </div>
+
+    <!-- ══════════ About ══════════ -->
+    <section id="about">
+      <h2>About</h2>
+      <!-- ▼ 자기소개로 자유롭게 수정 (2~4문장 추천) -->
+      <p>
+        성균관대학교 소프트웨어학과에 재학 중인 서연주입니다.
+        팀으로 함께 코드를 만들고 협업하는 과정을 좋아하며,
+        작은 아이디어라도 직접 만들어 동작하게 하는 것을 즐깁니다.
+        꾸준히 배우고 기록하는 개발자가 되는 것이 목표입니다.
+      </p>
+    </section>
+
+    <!-- ══════════ Education ══════════ -->
+    <section id="education">
+      <h2>Education</h2>
+      <!-- ▼ 학력. 항목은 필요한 만큼 .item 블록을 복사해서 늘리세요 -->
+      <div class="item">
+        <div class="row">
+          <span class="title">성균관대학교 소프트웨어학과</span>
+          <span class="date">2025 – 재학 중</span>
+        </div>
+        <div class="sub">학사 과정</div>
+      </div>
+    </section>
+
+    <!-- ══════════ Projects ══════════ -->
+    <section id="projects">
+      <h2>Projects</h2>
+      <!-- ▼ 프로젝트. .card 블록을 복사하면 프로젝트를 더 추가할 수 있어요 -->
+      <div class="cards">
+        <div class="card">
+          <h3>Book Archive</h3>
+          <p>읽은 책을 기록하고 모아보는 웹 프로젝트. 팀원들이 각자 브랜치에서
+             기능을 개발하고 GitHub에서 병합하며 협업했습니다.</p>
+          <div class="tags">
+            <span class="tag">Team</span>
+            <span class="tag">GitHub</span>
+            <span class="tag">VS Code</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ Contact ══════════ -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <p style="color: var(--muted); margin-bottom: 16px;">
+        아래로 연락 주세요.
+      </p>
+      <div class="contact-links">
+        <a href="mailto:seoy7213@skku.edu">✉️ seoy7213@skku.edu</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 서연주. Built with GitHub Pages.
+  </footer>
+
+</body>
+</html>
